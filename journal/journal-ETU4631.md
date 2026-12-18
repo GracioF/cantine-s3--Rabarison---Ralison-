@@ -13,7 +13,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-18| Vérification du délai R3 et de la disponibilité R4  | | [N1 réellement testés]| retour  vers Tsiky|
 | | | | | |
 | | | | | |
 
