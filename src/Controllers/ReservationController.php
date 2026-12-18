@@ -6,8 +6,10 @@ namespace App\Controllers;
 
 use App\Models\Menu;
 use App\Models\Reservation;
-use App\Services\Disponibilite;
-use App\Services\ReglesReservation;
+use App\Models\Annulation;
+use App\Models\Disponibilite;
+use App\Models\Tarification;
+use App\Models\ValidationReservation;
 use Flight;
 
 final class ReservationController
@@ -17,8 +19,10 @@ final class ReservationController
     public function __construct(
         private Menu $menus,
         private Reservation $reservations,
-        private ReglesReservation $regles,
-        private Disponibilite $disponibilite
+        private ValidationReservation $validation,
+        private Tarification $tarification,
+        private Disponibilite $disponibilite,
+        private Annulation $annulation
     ) {
     }
 
@@ -45,8 +49,8 @@ final class ReservationController
             'date_fin' => $fin,
         ];
 
-        $erreur = $this->regles->verifierR1($this->menus, $client, $menu, $couvertsTexte)
-            ?? $this->regles->verifierR2($debut, $fin)
+        $erreur = $this->validation->verifierR1($this->menus, $client, $menu, $couvertsTexte)
+            ?? $this->validation->verifierR2($debut, $fin)
             ?? $this->disponibilite->verifierR3($dateJour, $debut)
             ?? $this->disponibilite->verifierR4($debut, $fin, (int) $couvertsTexte);
 
@@ -56,7 +60,7 @@ final class ReservationController
             return;
         }
 
-        $montant = $this->regles->calculerMontant(
+        $montant = $this->tarification->calculer(
             $this->menus,
             $menu,
             (int) $couvertsTexte,
@@ -79,7 +83,7 @@ final class ReservationController
         $donnees = Flight::request()->data->getData();
         $dateJour = trim($this->texte($donnees['date_jour'] ?? self::DATE_JOUR_DEFAUT));
         $reservation = ctype_digit($id) ? $this->reservations->trouver((int) $id) : null;
-        $erreur = $this->regles->verifierAnnulation($reservation, $dateJour);
+        $erreur = $this->annulation->verifier($reservation, $dateJour);
 
         if ($erreur !== null) {
             $this->afficherAccueil($erreur, 'erreur', [], $dateJour);
@@ -87,7 +91,7 @@ final class ReservationController
             return;
         }
 
-        $remboursement = $this->regles->calculerRemboursement($reservation, $dateJour);
+        $remboursement = $this->annulation->calculerRemboursement($reservation, $dateJour);
         $this->reservations->annuler((int) $id, $dateJour, $remboursement);
 
         $this->afficherAccueil(

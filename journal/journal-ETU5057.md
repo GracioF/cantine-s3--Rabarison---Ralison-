@@ -1,4 +1,4 @@
-# Journal de travail : ETU<5057>
+# Journal de travail : ETU5057
 
 
 - **Nom et prénom** : RABARISON Tsiky Fameno
@@ -15,11 +15,12 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 2026-12-18 | Création des routes de réservation et d'annulation | 5d8633d | N1-17 (réservation acceptée) et N2-10 (remboursement intégral) | Anthoniaut a relu : les règles sont bien prises en compte. |
 | 2026-12-18 | Vérification des validations R1 et R2 |  | N1-05 et N1-11 : refus attendus obtenus. |  |
+| 2026-12-18 | Réorganisation MVC : contrôleur, modèles de validation, disponibilité, tarification et annulation | Non commité — modifications locales | Vérifications automatisées : R1-R4, tarif R5-R7 (467 800 Ar), annulation R8 (remboursements intégral/partiel et refus) | Relecture croisée à effectuer par ETU4631. |
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+Les règles métier étaient initialement réparties entre le contrôleur et des fichiers hors des dossiers MVC. Elles ont été déplacées dans des modèles dédiés, puis les références et l’initialisation du contrôleur ont été mises à jour.
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+Les modèles regroupent ici les opérations et règles métier, le contrôleur orchestre les requêtes et la vue reste dédiée à l’affichage. Les tests en mémoire permettent de vérifier les seuils de dates, de capacité et de remboursement sans modifier la base de démonstration. La relecture croisée et le hash du commit restent à renseigner après validation et commit.

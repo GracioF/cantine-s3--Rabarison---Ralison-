@@ -23,8 +23,10 @@ public/assets/style.css                  styles de la page
 src/Controllers/ReservationController.php contrôleur des réservations
 src/Models/Menu.php                      accès aux menus
 src/Models/Reservation.php               accès aux réservations
-src/Services/Disponibilite.php           règles métier R3 et R4
-src/Services/ReglesReservation.php       règles métier R1, R2 et R5 à R8
+src/Models/ValidationReservation.php     validation des saisies et dates (R1-R2)
+src/Models/Disponibilite.php             contrôle du délai et des places (R3-R4)
+src/Models/Tarification.php              calcul du montant (R5-R7)
+src/Models/Annulation.php                contrôle d'annulation et remboursement (R8)
 src/Database.php                         connexion à la base SQLite
 views/accueil.php                        vue (formulaire + liste)
 schema.sql, seed.sql                     structure et données de démonstration
@@ -33,7 +35,7 @@ modeles/, journal/                       modèles de journaux et journaux du bin
 ENONCE.md, AIDE-GIT.md, NOTES.md          sujet et documentation du projet
 ```
 
-Les routes de `public/index.php` délèguent les requêtes au contrôleur. Celui-ci utilise les modèles pour lire et écrire les données, puis transmet les données nécessaires à la vue. Les services appliquent les règles métier; `Disponibilite` vérifie le délai de réservation et les places disponibles en s'appuyant sur le modèle `Reservation`.
+Les routes de `public/index.php` délèguent les requêtes au contrôleur. Celui-ci utilise les modèles pour lire et écrire les données, puis transmet les données nécessaires à la vue. Les règles métier de validation, disponibilité, tarification et annulation sont réparties dans leurs modèles dédiés. Le dossier `views/` contient uniquement les fichiers d'affichage.
 
 ## Prérequis
 

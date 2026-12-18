@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Services;
+namespace App\Models;
 
-use App\Models\Reservation;
 use DateTime;
 
 final class Disponibilite
@@ -17,7 +16,7 @@ final class Disponibilite
 
     public function verifierR3(string $dateJour, string $dateDebut): ?string
     {
-        if (!ReglesReservation::dateValide($dateJour)) {
+        if (!ValidationReservation::dateValide($dateJour)) {
             return 'R3 : la date du jour doit respecter le format AAAA-MM-JJ.';
         }
 
