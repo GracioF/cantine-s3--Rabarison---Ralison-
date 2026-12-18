@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RABARISON Tsiky Fameno | ETU005057 | GracioF|
+| Étudiant B | RALISON Anthoniaut Kalvarida| ETU004631 | Kalvarida|
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/GracioF/cantine-s3--Rabarison---Ralison-.git
 
 ---
 
