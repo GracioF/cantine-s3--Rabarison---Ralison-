@@ -15,21 +15,25 @@ composer start          # lance le site sur http://localhost:8000
 
 Pour repartir des données d'origine, relancez `php bin/init-db.php`.
 
-## Structure
+## Architecture MVC
 
 ```
-public/index.php     routes Flight (seule la page d'accueil existe)
-views/accueil.php    la page unique (formulaire + liste)
-src/Database.php     connexion à la base SQLite
-schema.sql           tables menus et reservations
-seed.sql             données de démonstration
-bin/init-db.php      recrée la base
-modeles/             modèles de journaux à copier dans journal/
-journal/             vos journaux (un par personne)
-ENONCE.md            le sujet
-AIDE-GIT.md          créer le dépôt, pousser, cloner
-NOTES.md             aide-mémoire et réponses du binôme
+public/index.php                         routes Flight et initialisation
+public/assets/style.css                  styles de la page
+src/Controllers/ReservationController.php contrôleur des réservations
+src/Models/Menu.php                      accès aux menus
+src/Models/Reservation.php               accès aux réservations
+src/Services/Disponibilite.php           règles métier R3 et R4
+src/Services/ReglesReservation.php       règles métier R1, R2 et R5 à R8
+src/Database.php                         connexion à la base SQLite
+views/accueil.php                        vue (formulaire + liste)
+schema.sql, seed.sql                     structure et données de démonstration
+bin/init-db.php                          recrée la base
+modeles/, journal/                       modèles de journaux et journaux du binôme
+ENONCE.md, AIDE-GIT.md, NOTES.md          sujet et documentation du projet
 ```
+
+Les routes de `public/index.php` délèguent les requêtes au contrôleur. Celui-ci utilise les modèles pour lire et écrire les données, puis transmet les données nécessaires à la vue. Les services appliquent les règles métier; `Disponibilite` vérifie le délai de réservation et les places disponibles en s'appuyant sur le modèle `Reservation`.
 
 ## Prérequis
 
