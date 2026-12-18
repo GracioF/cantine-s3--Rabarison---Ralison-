@@ -13,7 +13,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 | Création de la route POST /reserver | | N1-17 (réservation acceptée) et N2-10 (annulation avec remboursement intégral) |  |
+| 2026-12-18 | Création des routes de réservation et d'annulation | 5d8633d | N1-17 (réservation acceptée) et N2-10 (remboursement intégral) | Anthoniaut a relu : les règles sont bien prises en compte. |
+| 2026-12-18 | Vérification des validations R1 et R2 |  | N1-05 et N1-11 : refus attendus obtenus. |  |
 
 ## Difficultés rencontrées
 
